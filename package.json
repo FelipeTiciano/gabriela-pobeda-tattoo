@@ -31,6 +31,7 @@
   },
   "overrides": {
     "vite": "8.3.8",
-    "rolldown": "1.2.18"
+    "rolldown": "1.2.18",
+    "undici": "8.12.4"
   }
 }

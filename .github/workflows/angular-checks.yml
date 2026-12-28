@@ -21,10 +21,12 @@ jobs:
           cache: npm
       - name: Use the npm version declared by the project
         run: npm install --global npm@11.19.0
-      - name: Update Angular packages and their locked dependencies
-        run: npm update @angular/build @angular/cli @angular/compiler-cli @angular/common @angular/compiler @angular/core @angular/forms @angular/platform-browser @angular/router
-      - name: Show resolved Vite versions
-        run: npm ls vite
+      - name: Regenerate lockfile with patched Vite and Rolldown overrides
+        run: npm install --package-lock-only --ignore-scripts --no-audit --no-fund
+      - name: Install locked dependencies
+        run: npm ci
+      - name: Show resolved Vite and Rolldown versions
+        run: npm ls vite rolldown
       - name: Build Angular application
         run: npm run build
       - name: Check high-severity dependency advisories

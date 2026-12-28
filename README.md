@@ -16,6 +16,15 @@ Facilitar o controle da agenda do estúdio, centralizando informações dos clie
 - Validação de campos obrigatórios e horários duplicados.
 - Persistência dos agendamentos no armazenamento local do navegador.
 
+## Privacidade e armazenamento
+
+- Os agendamentos são armazenados no `localStorage` do navegador, no perfil local utilizado para abrir a aplicação.
+- Esses dados não são criptografados pela aplicação. Pessoas com acesso ao mesmo perfil do navegador ou scripts executados na mesma origem podem acessá-los.
+- Não utilize esta versão para guardar senhas, documentos, dados bancários, informações médicas ou outros dados altamente sensíveis.
+- Em computadores compartilhados, encerre a sessão do sistema operacional e proteja o perfil do navegador.
+- Limpar os dados do site no navegador pode apagar os agendamentos. Faça cópias de segurança antes de limpar o armazenamento.
+- Esta versão é um MVP local, não um sistema multiusuário com autenticação e banco de dados protegido.
+
 ## Tecnologias utilizadas
 
 - Angular
@@ -78,4 +87,4 @@ A aplicação foi concebida como um MVP para apoiar a rotina administrativa de u
 
 ## Autor
 
-Projeto acadêmico desenvolvido para a disciplina Projeto de Software.git add README.md
+Projeto acadêmico desenvolvido para a disciplina Projeto de Software.

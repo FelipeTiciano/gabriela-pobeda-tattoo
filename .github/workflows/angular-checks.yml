@@ -1,0 +1,44 @@
+name: Angular build and dependency audit
+
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22.22.3"
+          cache: npm
+      - name: Use the npm version declared by the project
+        run: npm install --global npm@11.19.0
+      - name: Regenerate lockfile with patched Vite and Rolldown overrides
+        run: npm install --package-lock-only --ignore-scripts --no-audit --no-fund
+      - name: Install locked dependencies
+        run: npm ci
+      - name: Show resolved Vite and Rolldown versions
+        run: npm ls vite rolldown
+      - name: Build Angular application
+        run: npm run build
+      - name: Generate npm audit report
+        run: npm audit --json > npm-audit.json || true
+      - name: Check high-severity dependency advisories
+        run: npm audit --audit-level=high
+      - name: Upload refreshed lockfile for review
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: angular-package-lock
+          path: |
+            package-lock.json
+            npm-audit.json
+          if-no-files-found: error
